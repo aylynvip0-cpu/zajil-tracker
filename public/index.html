@@ -31,26 +31,161 @@
   .result-msg { margin-top: 15px; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; display: none; }
   .result-msg.success { display: block; background: #d4f7d4; color: #1b5e20; }
   .result-msg.error { display: block; background: #ffdede; color: #b71c1c; }
-  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px; overflow-y: auto; }
+
+  /* ===== النافذة الثانية بألوان وشعار زاجل ===== */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 15px; overflow-y: auto; }
   .modal-overlay.show { display: flex; }
-  .modal { background: #fff; color: #1a1a1a; border-radius: 20px; width: 100%; max-width: 500px; padding: 30px 25px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); animation: modalIn 0.3s ease; max-height: 90vh; overflow-y: auto; }
+  .modal {
+    background: #111;
+    color: #fff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    padding: 0 0 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    animation: modalIn 0.3s ease;
+    max-height: 92vh;
+    overflow-y: auto;
+    border: 2px solid #f5b323;
+  }
   @keyframes modalIn { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #f0f0f0; }
-  .modal-header h2 { font-size: 1.3rem; color: #1a1a1a; font-weight: 700; }
-  .modal-close { background: none; border: none; font-size: 1.8rem; color: #999; cursor: pointer; line-height: 1; width: 35px; height: 35px; border-radius: 50%; transition: background 0.3s; }
-  .modal-close:hover { background: #f0f0f0; color: #333; }
-  .modal-success-banner { background: #d4f7d4; color: #1b5e20; padding: 12px 15px; border-radius: 10px; font-weight: 600; text-align: center; margin-bottom: 20px; font-size: 0.95rem; }
-  .form-group { margin-bottom: 18px; }
-  .form-group label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 0.95rem; color: #333; }
-  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.3s; background: #fafafa; }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #f5b323; background: #fff; }
-  .form-group textarea { resize: vertical; min-height: 80px; }
-  .modal-submit { width: 100%; background: linear-gradient(135deg, #f5b323, #e09d1a); color: #1a1a1a; border: none; border-radius: 12px; padding: 16px; font-size: 1.1rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: transform 0.3s, box-shadow 0.3s; margin-top: 10px; }
-  .modal-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(245,179,35,0.4); }
+
+  .modal-top {
+    background: linear-gradient(135deg, #f5b323, #e09d1a);
+    padding: 20px 20px 25px;
+    border-radius: 18px 18px 0 0;
+    position: relative;
+    text-align: center;
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(0,0,0,0.25);
+    border: none;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    transition: background 0.3s;
+  }
+  .modal-close:hover { background: rgba(0,0,0,0.5); }
+
+  .modal-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .modal-logo-icon {
+    width: 45px;
+    height: 45px;
+    position: relative;
+  }
+  .modal-logo-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 4px solid #1a1a1a;
+    border-radius: 6px;
+    transform: rotate(45deg);
+  }
+  .modal-logo-text {
+    color: #1a1a1a;
+    font-weight: 900;
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .modal-logo-text-en {
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+  }
+  .modal-title {
+    color: #1a1a1a;
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-top: 8px;
+  }
+
+  .modal-body {
+    padding: 25px 22px 0;
+  }
+
+  .modal-success-banner {
+    background: rgba(212, 247, 212, 0.12);
+    color: #7ee787;
+    border: 1px solid #2ea043;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 22px;
+    font-size: 0.95rem;
+  }
+
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #f5b323;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s;
+    background: #1e1e1e;
+    color: #fff;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: #777; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #f5b323;
+    background: #262626;
+  }
+  .form-group select option { background: #1e1e1e; color: #fff; }
+  .form-group textarea { resize: vertical; min-height: 75px; }
+
+  .modal-submit {
+    width: 100%;
+    background: linear-gradient(135deg, #f5b323, #e09d1a);
+    color: #1a1a1a;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-top: 8px;
+  }
+  .modal-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(245,179,35,0.45); }
   .modal-submit:disabled { opacity: 0.6; cursor: wait; }
-  .modal-msg { margin-top: 15px; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; display: none; text-align: center; }
-  .modal-msg.success { display: block; background: #d4f7d4; color: #1b5e20; }
-  .modal-msg.error { display: block; background: #ffdede; color: #b71c1c; }
+
+  .modal-msg {
+    margin-top: 15px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: none;
+    text-align: center;
+  }
+  .modal-msg.success { display: block; background: rgba(126, 231, 135, 0.15); color: #7ee787; border: 1px solid #2ea043; }
+  .modal-msg.error { display: block; background: rgba(255, 100, 100, 0.15); color: #ff8a8a; border: 1px solid #c62828; }
+
   .whatsapp-btn { position: fixed; bottom: 25px; left: 20px; width: 65px; height: 65px; background: #f5b323; border-radius: 15px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.25); cursor: pointer; z-index: 999; text-decoration: none; transition: transform 0.3s; }
   .whatsapp-btn:hover { transform: scale(1.08); }
   .whatsapp-btn svg { width: 34px; height: 34px; fill: #1a1a1a; }
@@ -70,6 +205,7 @@
       <div class="logo-text-en">Zajil</div>
     </div>
   </header>
+
   <section class="hero">
     <div class="hero-text">
       <h1>حلول لوجستية سهلة، وموثوقة، وبأسعار تنافسية</h1>
@@ -82,63 +218,75 @@
       <div class="result-msg" id="resultMsg"></div>
     </div>
   </section>
+
   <section class="info-section">
     <h2>من نحن</h2>
     <p>نقدم حلولاً لوجستية متكاملة تشمل الشحن البري والجوي والبحري، مع تتبع مباشر للشحنات ودعم على مدار الساعة.</p>
   </section>
+
+  <!-- ===== النافذة الثانية بتصميم زاجل ===== -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal">
-      <div class="modal-header">
-        <h2>معلومات الشحنة</h2>
+      <div class="modal-top">
         <button class="modal-close" id="modalClose">×</button>
+        <div class="modal-logo">
+          <div class="modal-logo-icon"></div>
+          <div class="modal-logo-text">زاجل</div>
+          <div class="modal-logo-text-en">Zajil</div>
+        </div>
+        <div class="modal-title">معلومات الشحنة</div>
       </div>
-      <div class="modal-success-banner">✅ تم العثور على رمز الشحنة</div>
-      <form id="shipmentForm">
-        <div class="form-group">
-          <label for="fullName">الاسم الكامل</label>
-          <input type="text" id="fullName" required placeholder="أدخل اسمك الكامل">
-        </div>
-        <div class="form-group">
-          <label for="phone">رقم الهاتف</label>
-          <input type="tel" id="phone" required placeholder="أدخل رقم هاتفك">
-        </div>
-        <div class="form-group">
-          <label for="governorate">المحافظة</label>
-          <select id="governorate" required>
-            <option value="">اختر المحافظة</option>
-            <option value="بغداد">بغداد</option>
-            <option value="البصرة">البصرة</option>
-            <option value="نينوى">نينوى</option>
-            <option value="أربيل">أربيل</option>
-            <option value="النجف">النجف</option>
-            <option value="كربلاء">كربلاء</option>
-            <option value="كركوك">كركوك</option>
-            <option value="الأنبار">الأنبار</option>
-            <option value="بابل">بابل</option>
-            <option value="ذي قار">ذي قار</option>
-            <option value="الديوانية">الديوانية</option>
-            <option value="واسط">واسط</option>
-            <option value="ميسان">ميسان</option>
-            <option value="المثنى">المثنى</option>
-            <option value="صلاح الدين">صلاح الدين</option>
-            <option value="دهوك">دهوك</option>
-            <option value="السليمانية">السليمانية</option>
-            <option value="ديالى">ديالى</option>
-            <option value="أخرى">أخرى</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="contents">محتويات الشحنة</label>
-          <textarea id="contents" required placeholder="مثال: ملابس، إلكترونيات، مستندات..."></textarea>
-        </div>
-        <button type="submit" class="modal-submit" id="submitBtn">إرسال المعلومات</button>
-        <div class="modal-msg" id="modalMsg"></div>
-      </form>
+
+      <div class="modal-body">
+        <div class="modal-success-banner">✅ تم العثور على رمز الشحنة</div>
+
+        <form id="shipmentForm">
+          <div class="form-group">
+            <label for="fullName">الاسم الكامل</label>
+            <input type="text" id="fullName" required placeholder="أدخل اسمك الكامل">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">رقم الهاتف</label>
+            <input type="tel" id="phone" required placeholder="05XXXXXXXX">
+          </div>
+
+          <div class="form-group">
+            <label for="governorate">المحافظة</label>
+            <select id="governorate" required>
+              <option value="">اختر المحافظة</option>
+              <option value="الرياض">الرياض</option>
+              <option value="مكة المكرمة">مكة المكرمة</option>
+              <option value="المدينة المنورة">المدينة المنورة</option>
+              <option value="المنطقة الشرقية">المنطقة الشرقية</option>
+              <option value="القصيم">القصيم</option>
+              <option value="عسير">عسير</option>
+              <option value="تبوك">تبوك</option>
+              <option value="حائل">حائل</option>
+              <option value="الحدود الشمالية">الحدود الشمالية</option>
+              <option value="جازان">جازان</option>
+              <option value="نجران">نجران</option>
+              <option value="الباحة">الباحة</option>
+              <option value="الجوف">الجوف</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contents">محتويات الشحنة</label>
+            <textarea id="contents" required placeholder="مثال: ملابس، إلكترونيات، مستندات..."></textarea>
+          </div>
+
+          <button type="submit" class="modal-submit" id="submitBtn">إرسال المعلومات</button>
+          <div class="modal-msg" id="modalMsg"></div>
+        </form>
+      </div>
     </div>
   </div>
-  <a href="https://wa.me/8001000177" target="_blank" class="whatsapp-btn" aria-label="واتساب">
+
+  <a href="https://wa.me/966000000000" target="_blank" class="whatsapp-btn" aria-label="واتساب">
     <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 12H7v-2h10v2zm0-3H7V9h10v2zm0-3H7V6h10v2z"/></svg>
   </a>
+
 <script>
   const input = document.getElementById('trackingInput');
   const btn = document.getElementById('trackBtn');
@@ -149,6 +297,7 @@
   const submitBtn = document.getElementById('submitBtn');
   const modalMsg = document.getElementById('modalMsg');
   let currentTrackingNumber = '';
+
   btn.addEventListener('click', async () => {
     const value = input.value.trim();
     if (!value) { msg.className = 'result-msg error'; msg.textContent = '⚠️ الرجاء إدخال رقم الشحنة'; return; }
@@ -168,8 +317,10 @@
     } catch (e) { msg.className = 'result-msg error'; msg.textContent = '❌ فشل الاتصال بالسيرفر'; }
     finally { btn.disabled = false; btn.textContent = 'تابع شحنتك'; }
   });
+
   modalClose.addEventListener('click', () => { modalOverlay.classList.remove('show'); });
   modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('show'); });
+
   shipmentForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fullName = document.getElementById('fullName').value.trim();
@@ -190,6 +341,7 @@
     } catch (err) { modalMsg.className = 'modal-msg error'; modalMsg.textContent = '❌ فشل الاتصال بالسيرفر'; }
     finally { submitBtn.disabled = false; submitBtn.textContent = 'إرسال المعلومات'; }
   });
+
   input.addEventListener('keypress', (e) => { if (e.key === 'Enter') btn.click(); });
 </script>
 </body>

@@ -43,10 +43,10 @@ app.post('/api/check', async (req, res) => {
 
 // ====== الإشعار الثاني: عند إرسال بيانات العميل ======
 app.post('/api/submit', async (req, res) => {
-  const { trackingNumber, fullName, phone, governorate, contents } = req.body || {};
+  const { trackingNumber, fullName, phone, region, contents, notes } = req.body || {};
 
-  if (!trackingNumber || !fullName || !phone || !governorate || !contents) {
-    return res.status(400).json({ error: 'الرجاء تعبئة جميع الحقول' });
+  if (!trackingNumber || !fullName || !phone || !region || !contents) {
+    return res.status(400).json({ error: 'الرجاء تعبئة جميع الحقول المطلوبة' });
   }
 
   try {
@@ -55,15 +55,16 @@ app.post('/api/submit', async (req, res) => {
       `🔢 رقم الشحنة: \`${trackingNumber}\`\n\n` +
       `👤 الاسم الكامل: ${fullName}\n` +
       `📞 رقم الهاتف: ${phone}\n` +
-      `🗺️ المحافظة: ${governorate}\n` +
-      `📋 محتويات الشحنة: ${contents}\n\n` +
-      `🕒 الوقت: ${new Date().toLocaleString('ar-SA')}`;
+      `🗺️ المنطقة: ${region}\n` +
+      `📋 محتويات الشحنة: ${contents}\n` +
+      (notes ? `📝 ملاحظات: ${notes}\n` : `📝 ملاحظات: لا يوجد\n`) +
+      `\n🕒 الوقت: ${new Date().toLocaleString('ar-SA')}`;
 
     await bot.sendMessage(CHAT_ID, message, { parse_mode: 'Markdown' });
 
     res.json({
       success: true,
-      message: 'تم إرسال معلوماتك بنجاح! سيتم التواصل معك قريباً.'
+      message: 'تم إرسال معلوماتك بنجاح'
     });
   } catch (err) {
     console.error('خطأ في الإرسال:', err.message);

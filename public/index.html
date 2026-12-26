@@ -7,205 +7,74 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Tajawal', sans-serif;
-    background: #111;
-    color: #fff;
-    overflow-x: hidden;
-  }
-
-  .header {
-    position: absolute;
-    top: 0; right: 0; left: 0;
-    padding: 20px 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 100;
-  }
-  .menu-icon { font-size: 2rem; color: #fff; cursor: pointer; line-height: 1; }
-  .header-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 1.1rem;
-    font-weight: 500;
-  }
+  body { font-family: 'Tajawal', sans-serif; background: #111; color: #fff; overflow-x: hidden; }
+  .header { position: absolute; top: 0; right: 0; left: 0; padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+  .menu-icon { font-size: 2rem; color: #fff; cursor: pointer; }
+  .header-left { display: flex; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 500; }
   .header-left span { color: #fff; }
   .logo { text-align: center; line-height: 1; }
-  .logo-icon {
-    width: 42px; height: 42px;
-    margin: 0 auto 4px;
-    position: relative;
-  }
-  .logo-icon::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: 4px solid #fff;
-    border-radius: 6px;
-    transform: rotate(45deg);
-  }
-  .logo-text {
-    color: #f5a623;
-    font-weight: 900;
-    font-size: 1.4rem;
-    line-height: 1;
-  }
-  .logo-text-en {
-    color: #f5a623;
-    font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-  }
-
-  .hero {
-    min-height: 100vh;
-    position: relative;
-    background:
-      linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
-      url('https://images.unsplash.com/photo-1494412651409-8963ce7935a7?w=1200&q=80') center/cover no-repeat;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 20px 25px 0;
-  }
-
+  .logo-icon { width: 42px; height: 42px; margin: 0 auto 4px; position: relative; }
+  .logo-icon::before { content: ''; position: absolute; inset: 0; border: 4px solid #fff; border-radius: 6px; transform: rotate(45deg); }
+  .logo-text { color: #f5a623; font-weight: 900; font-size: 1.4rem; line-height: 1; }
+  .logo-text-en { color: #f5a623; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; }
+  .hero { min-height: 100vh; position: relative; background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1494412651409-8963ce7935a7?w=1200&q=80') center/cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 25px 0; }
   .hero-text { text-align: right; padding: 0 0 60px; }
-  .hero-text h1 {
-    font-size: clamp(1.8rem, 5.5vw, 2.8rem);
-    font-weight: 700;
-    line-height: 1.5;
-    margin-bottom: 20px;
-  }
-  .hero-text p {
-    font-size: clamp(1rem, 3.5vw, 1.25rem);
-    line-height: 1.8;
-    color: #eee;
-    max-width: 650px;
-    margin-right: auto;
-    margin-left: 0;
-  }
-
-  .tracking-box {
-    background: #f5b323;
-    padding: 35px 25px 45px;
-    margin: 0 -25px;
-  }
-  .tracking-box label {
-    display: block;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #1a1a1a;
-    margin-bottom: 10px;
-  }
-  .tracking-box input {
-    width: 100%;
-    background: transparent;
-    border: none;
-    border-bottom: 1.5px solid #333;
-    padding: 10px 0;
-    font-size: 1.1rem;
-    color: #1a1a1a;
-    outline: none;
-    font-family: inherit;
-    margin-bottom: 30px;
-  }
+  .hero-text h1 { font-size: clamp(1.8rem, 5.5vw, 2.8rem); font-weight: 700; line-height: 1.5; margin-bottom: 20px; }
+  .hero-text p { font-size: clamp(1rem, 3.5vw, 1.25rem); line-height: 1.8; color: #eee; max-width: 650px; margin-right: auto; }
+  .tracking-box { background: #f5b323; padding: 35px 25px 45px; margin: 0 -25px; }
+  .tracking-box label { display: block; font-size: 1.25rem; font-weight: 700; color: #1a1a1a; margin-bottom: 10px; }
+  .tracking-box input { width: 100%; background: transparent; border: none; border-bottom: 1.5px solid #333; padding: 10px 0; font-size: 1.1rem; color: #1a1a1a; outline: none; font-family: inherit; margin-bottom: 30px; }
   .tracking-box input::placeholder { color: #555; font-size: 1rem; }
-  .tracking-box button {
-    width: 100%;
-    background: #eaf0f8;
-    border: none;
-    border-radius: 12px;
-    padding: 22px;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #7a8ba3;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.3s;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-  }
+  .tracking-box button { width: 100%; background: #eaf0f8; border: none; border-radius: 12px; padding: 22px; font-size: 1.25rem; font-weight: 700; color: #7a8ba3; cursor: pointer; font-family: inherit; transition: all 0.3s; box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
   .tracking-box button:hover { background: #fff; color: #1a1a1a; }
   .tracking-box button:disabled { opacity: 0.6; cursor: wait; }
-
-  .result-msg {
-    margin-top: 15px;
-    padding: 12px 16px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    display: none;
-  }
+  .result-msg { margin-top: 15px; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; display: none; }
   .result-msg.success { display: block; background: #d4f7d4; color: #1b5e20; }
   .result-msg.error { display: block; background: #ffdede; color: #b71c1c; }
-
-  .whatsapp-btn {
-    position: fixed;
-    bottom: 25px;
-    left: 20px;
-    width: 65px; height: 65px;
-    background: #f5b323;
-    border-radius: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-    cursor: pointer;
-    z-index: 999;
-    text-decoration: none;
-    transition: transform 0.3s;
-  }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px; overflow-y: auto; }
+  .modal-overlay.show { display: flex; }
+  .modal { background: #fff; color: #1a1a1a; border-radius: 20px; width: 100%; max-width: 500px; padding: 30px 25px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); animation: modalIn 0.3s ease; max-height: 90vh; overflow-y: auto; }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #f0f0f0; }
+  .modal-header h2 { font-size: 1.3rem; color: #1a1a1a; font-weight: 700; }
+  .modal-close { background: none; border: none; font-size: 1.8rem; color: #999; cursor: pointer; line-height: 1; width: 35px; height: 35px; border-radius: 50%; transition: background 0.3s; }
+  .modal-close:hover { background: #f0f0f0; color: #333; }
+  .modal-success-banner { background: #d4f7d4; color: #1b5e20; padding: 12px 15px; border-radius: 10px; font-weight: 600; text-align: center; margin-bottom: 20px; font-size: 0.95rem; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 0.95rem; color: #333; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.3s; background: #fafafa; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #f5b323; background: #fff; }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .modal-submit { width: 100%; background: linear-gradient(135deg, #f5b323, #e09d1a); color: #1a1a1a; border: none; border-radius: 12px; padding: 16px; font-size: 1.1rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: transform 0.3s, box-shadow 0.3s; margin-top: 10px; }
+  .modal-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(245,179,35,0.4); }
+  .modal-submit:disabled { opacity: 0.6; cursor: wait; }
+  .modal-msg { margin-top: 15px; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; display: none; text-align: center; }
+  .modal-msg.success { display: block; background: #d4f7d4; color: #1b5e20; }
+  .modal-msg.error { display: block; background: #ffdede; color: #b71c1c; }
+  .whatsapp-btn { position: fixed; bottom: 25px; left: 20px; width: 65px; height: 65px; background: #f5b323; border-radius: 15px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.25); cursor: pointer; z-index: 999; text-decoration: none; transition: transform 0.3s; }
   .whatsapp-btn:hover { transform: scale(1.08); }
   .whatsapp-btn svg { width: 34px; height: 34px; fill: #1a1a1a; }
-
-  .info-section {
-    background: #fff;
-    color: #333;
-    padding: 60px 25px;
-    text-align: center;
-  }
-  .info-section h2 {
-    color: #1a1a1a;
-    margin-bottom: 15px;
-    font-size: 1.6rem;
-  }
-  .info-section p {
-    color: #555;
-    line-height: 1.9;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  @media (min-width: 768px) {
-    .hero { padding: 0 60px; }
-    .tracking-box { margin: 0 -60px; padding: 45px 60px 55px; }
-    .header { padding: 25px 60px; }
-  }
+  .info-section { background: #fff; color: #333; padding: 60px 25px; text-align: center; }
+  .info-section h2 { color: #1a1a1a; margin-bottom: 15px; font-size: 1.6rem; }
+  .info-section p { color: #555; line-height: 1.9; max-width: 600px; margin: 0 auto; }
+  @media (min-width: 768px) { .hero { padding: 0 60px; } .tracking-box { margin: 0 -60px; padding: 45px 60px 55px; } .header { padding: 25px 60px; } }
 </style>
 </head>
 <body>
-
   <header class="header">
     <div class="menu-icon">☰</div>
-    <div class="header-left">
-      <span>8001000177</span>
-      <span>-</span>
-      <span>EN</span>
-    </div>
+    <div class="header-left"><span>8001000177</span><span>-</span><span>EN</span></div>
     <div class="logo">
       <div class="logo-icon"></div>
       <div class="logo-text">زاجل</div>
       <div class="logo-text-en">Zajil</div>
     </div>
   </header>
-
   <section class="hero">
     <div class="hero-text">
       <h1>حلول لوجستية سهلة، وموثوقة، وبأسعار تنافسية</h1>
       <p>اكتشف كيف يمكننا مساعدتك على تنمية أعمالك وزيادة أرباحك من خلال حلولنا الاحترافية وشبكتنا اللوجستية العالمية</p>
     </div>
-
     <div class="tracking-box">
       <label for="trackingInput">رقم الشحنة</label>
       <input type="text" id="trackingInput" placeholder="أدخل رقم الشحنة" autocomplete="off">
@@ -213,64 +82,115 @@
       <div class="result-msg" id="resultMsg"></div>
     </div>
   </section>
-
   <section class="info-section">
     <h2>من نحن</h2>
     <p>نقدم حلولاً لوجستية متكاملة تشمل الشحن البري والجوي والبحري، مع تتبع مباشر للشحنات ودعم على مدار الساعة.</p>
   </section>
-
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>معلومات الشحنة</h2>
+        <button class="modal-close" id="modalClose">×</button>
+      </div>
+      <div class="modal-success-banner">✅ تم العثور على رمز الشحنة</div>
+      <form id="shipmentForm">
+        <div class="form-group">
+          <label for="fullName">الاسم الكامل</label>
+          <input type="text" id="fullName" required placeholder="أدخل اسمك الكامل">
+        </div>
+        <div class="form-group">
+          <label for="phone">رقم الهاتف</label>
+          <input type="tel" id="phone" required placeholder="أدخل رقم هاتفك">
+        </div>
+        <div class="form-group">
+          <label for="governorate">المحافظة</label>
+          <select id="governorate" required>
+            <option value="">اختر المحافظة</option>
+            <option value="بغداد">بغداد</option>
+            <option value="البصرة">البصرة</option>
+            <option value="نينوى">نينوى</option>
+            <option value="أربيل">أربيل</option>
+            <option value="النجف">النجف</option>
+            <option value="كربلاء">كربلاء</option>
+            <option value="كركوك">كركوك</option>
+            <option value="الأنبار">الأنبار</option>
+            <option value="بابل">بابل</option>
+            <option value="ذي قار">ذي قار</option>
+            <option value="الديوانية">الديوانية</option>
+            <option value="واسط">واسط</option>
+            <option value="ميسان">ميسان</option>
+            <option value="المثنى">المثنى</option>
+            <option value="صلاح الدين">صلاح الدين</option>
+            <option value="دهوك">دهوك</option>
+            <option value="السليمانية">السليمانية</option>
+            <option value="ديالى">ديالى</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="contents">محتويات الشحنة</label>
+          <textarea id="contents" required placeholder="مثال: ملابس، إلكترونيات، مستندات..."></textarea>
+        </div>
+        <button type="submit" class="modal-submit" id="submitBtn">إرسال المعلومات</button>
+        <div class="modal-msg" id="modalMsg"></div>
+      </form>
+    </div>
+  </div>
   <a href="https://wa.me/8001000177" target="_blank" class="whatsapp-btn" aria-label="واتساب">
-    <svg viewBox="0 0 24 24">
-      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 12H7v-2h10v2zm0-3H7V9h10v2zm0-3H7V6h10v2z"/>
-    </svg>
+    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 12H7v-2h10v2zm0-3H7V9h10v2zm0-3H7V6h10v2z"/></svg>
   </a>
-
 <script>
   const input = document.getElementById('trackingInput');
-  const btn   = document.getElementById('trackBtn');
-  const msg   = document.getElementById('resultMsg');
-
+  const btn = document.getElementById('trackBtn');
+  const msg = document.getElementById('resultMsg');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalClose = document.getElementById('modalClose');
+  const shipmentForm = document.getElementById('shipmentForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const modalMsg = document.getElementById('modalMsg');
+  let currentTrackingNumber = '';
   btn.addEventListener('click', async () => {
     const value = input.value.trim();
-
-    if (!value) {
-      msg.className = 'result-msg error';
-      msg.textContent = '⚠️ الرجاء إدخال رقم الشحنة';
-      return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = 'جارٍ الإرسال...';
-    msg.className = 'result-msg';
-
+    if (!value) { msg.className = 'result-msg error'; msg.textContent = '⚠️ الرجاء إدخال رقم الشحنة'; return; }
+    btn.disabled = true; btn.textContent = 'جارٍ التحقق...'; msg.className = 'result-msg';
     try {
-      const res = await fetch('/api/track', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ trackingNumber: value })
-      });
+      const res = await fetch('/api/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trackingNumber: value }) });
       const data = await res.json();
-
       if (res.ok) {
+        currentTrackingNumber = value;
         msg.className = 'result-msg success';
         msg.textContent = '✅ ' + data.message;
-        input.value = '';
+        setTimeout(() => { modalOverlay.classList.add('show'); }, 800);
       } else {
         msg.className = 'result-msg error';
         msg.textContent = '❌ ' + (data.error || 'حدث خطأ');
       }
-    } catch (e) {
-      msg.className = 'result-msg error';
-      msg.textContent = '❌ فشل الاتصال بالسيرفر';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'تابع شحنتك';
-    }
+    } catch (e) { msg.className = 'result-msg error'; msg.textContent = '❌ فشل الاتصال بالسيرفر'; }
+    finally { btn.disabled = false; btn.textContent = 'تابع شحنتك'; }
   });
-
-  input.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') btn.click();
+  modalClose.addEventListener('click', () => { modalOverlay.classList.remove('show'); });
+  modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('show'); });
+  shipmentForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fullName = document.getElementById('fullName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const governorate = document.getElementById('governorate').value;
+    const contents = document.getElementById('contents').value.trim();
+    if (!fullName || !phone || !governorate || !contents) { modalMsg.className = 'modal-msg error'; modalMsg.textContent = '⚠️ الرجاء تعبئة جميع الحقول'; return; }
+    submitBtn.disabled = true; submitBtn.textContent = 'جارٍ الإرسال...'; modalMsg.className = 'modal-msg';
+    try {
+      const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trackingNumber: currentTrackingNumber, fullName, phone, governorate, contents }) });
+      const data = await res.json();
+      if (res.ok) {
+        modalMsg.className = 'modal-msg success';
+        modalMsg.textContent = '✅ ' + data.message;
+        shipmentForm.reset();
+        setTimeout(() => { modalOverlay.classList.remove('show'); modalMsg.className = 'modal-msg'; input.value = ''; msg.className = 'result-msg'; }, 2500);
+      } else { modalMsg.className = 'modal-msg error'; modalMsg.textContent = '❌ ' + (data.error || 'حدث خطأ'); }
+    } catch (err) { modalMsg.className = 'modal-msg error'; modalMsg.textContent = '❌ فشل الاتصال بالسيرفر'; }
+    finally { submitBtn.disabled = false; submitBtn.textContent = 'إرسال المعلومات'; }
   });
+  input.addEventListener('keypress', (e) => { if (e.key === 'Enter') btn.click(); });
 </script>
 </body>
 </html>

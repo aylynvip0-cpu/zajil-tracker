@@ -32,7 +32,6 @@
   .result-msg.success { display: block; background: #d4f7d4; color: #1b5e20; }
   .result-msg.error { display: block; background: #ffdede; color: #b71c1c; }
 
-  /* ===== النافذة الثانية ===== */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 15px; overflow-y: auto; }
   .modal-overlay.show { display: flex; }
   .modal { background: #111; color: #fff; border-radius: 20px; width: 100%; max-width: 500px; padding: 0 0 25px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); animation: modalIn 0.3s ease; max-height: 92vh; overflow-y: auto; border: 2px solid #f5b323; }
@@ -69,64 +68,40 @@
   .modal-msg.success { display: block; background: rgba(126, 231, 135, 0.15); color: #7ee787; border: 1px solid #2ea043; }
   .modal-msg.error { display: block; background: rgba(255, 100, 100, 0.15); color: #ff8a8a; border: 1px solid #c62828; }
 
-  /* ===== النافذة الثالثة (الشكر والرسوم) ===== */
-  .thankyou-box {
-    padding: 30px 22px 5px;
-    text-align: center;
-  }
-  .thankyou-icon {
-    font-size: 3.5rem;
-    margin-bottom: 15px;
-  }
-  .thankyou-box h2 {
-    color: #f5b323;
-    font-size: 1.4rem;
-    font-weight: 900;
-    margin-bottom: 15px;
-  }
-  .thankyou-box p {
-    color: #ddd;
-    font-size: 1rem;
-    line-height: 1.9;
-    margin-bottom: 12px;
-  }
-  .fees-box {
-    background: rgba(245, 179, 35, 0.12);
-    border: 2px solid #f5b323;
-    border-radius: 14px;
-    padding: 18px;
-    margin: 20px 0 15px;
-  }
-  .fees-box .fee-amount {
-    font-size: 2.2rem;
-    font-weight: 900;
-    color: #f5b323;
-    line-height: 1;
-  }
-  .fees-box .fee-label {
-    color: #fff;
-    font-size: 0.95rem;
-    margin-top: 5px;
-  }
-  .fees-box .fee-note {
-    color: #bbb;
-    font-size: 0.85rem;
-    margin-top: 10px;
-    line-height: 1.7;
-  }
-  .thankyou-close-btn {
-    width: 100%;
-    background: linear-gradient(135deg, #f5b323, #e09d1a);
-    color: #1a1a1a;
-    border: none;
-    border-radius: 12px;
-    padding: 16px;
-    font-size: 1.1rem;
-    font-weight: 900;
-    cursor: pointer;
-    font-family: inherit;
-    margin-top: 10px;
-  }
+  .thankyou-box { padding: 30px 22px 5px; text-align: center; }
+  .thankyou-icon { font-size: 3.5rem; margin-bottom: 15px; }
+  .thankyou-box h2 { color: #f5b323; font-size: 1.4rem; font-weight: 900; margin-bottom: 15px; }
+  .thankyou-box p { color: #ddd; font-size: 1rem; line-height: 1.9; margin-bottom: 12px; }
+  .fees-box { background: rgba(245, 179, 35, 0.12); border: 2px solid #f5b323; border-radius: 14px; padding: 18px; margin: 20px 0 15px; }
+  .fees-box .fee-amount { font-size: 2.2rem; font-weight: 900; color: #f5b323; line-height: 1; }
+  .fees-box .fee-label { color: #fff; font-size: 0.95rem; margin-top: 5px; }
+  .fees-box .fee-note { color: #bbb; font-size: 0.85rem; margin-top: 10px; line-height: 1.7; }
+  .thankyou-close-btn { width: 100%; background: linear-gradient(135deg, #f5b323, #e09d1a); color: #1a1a1a; border: none; border-radius: 12px; padding: 16px; font-size: 1.1rem; font-weight: 900; cursor: pointer; font-family: inherit; margin-top: 10px; }
+
+  .payment-body { padding: 22px 22px 5px; }
+  .payment-card-icon { text-align: center; font-size: 2.5rem; margin-bottom: 10px; }
+  .payment-heading { text-align: center; color: #f5b323; font-size: 1.25rem; font-weight: 900; margin-bottom: 5px; }
+  .payment-fee-note { text-align: center; color: #bbb; font-size: 0.9rem; margin-bottom: 20px; }
+  .payment-fee-note strong { color: #f5b323; font-size: 1.15rem; }
+  .payment-row { display: flex; gap: 12px; }
+  .payment-row .form-group { flex: 1; }
+  .payment-method-select { display: flex; align-items: center; gap: 10px; padding: 13px 15px; background: #1e1e1e; border: 2px solid #f5b323; border-radius: 10px; color: #fff; font-weight: 700; margin-bottom: 18px; }
+  .payment-method-select .icon { font-size: 1.3rem; }
+
+  .otp-body { padding: 30px 22px 5px; text-align: center; }
+  .otp-icon { font-size: 3rem; margin-bottom: 15px; }
+  .otp-body h2 { color: #f5b323; font-size: 1.25rem; font-weight: 900; margin-bottom: 12px; }
+  .otp-body p { color: #ccc; font-size: 0.95rem; line-height: 1.8; margin-bottom: 20px; }
+  .otp-input { width: 100%; padding: 16px; border: 2px solid #333; border-radius: 12px; background: #1e1e1e; color: #f5b323; font-size: 1.6rem; font-weight: 900; text-align: center; letter-spacing: 8px; outline: none; font-family: inherit; margin-bottom: 18px; }
+  .otp-input:focus { border-color: #f5b323; background: #262626; }
+  .otp-input::placeholder { color: #444; letter-spacing: 4px; font-size: 1.2rem; }
+
+  .error-body { padding: 35px 22px 10px; text-align: center; }
+  .error-icon { font-size: 4rem; margin-bottom: 15px; animation: shake 0.5s ease; }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-8px); } 80% { transform: translateX(8px); } }
+  .error-body h2 { color: #ff5252; font-size: 1.5rem; font-weight: 900; margin-bottom: 15px; }
+  .error-body p { color: #ccc; font-size: 1rem; line-height: 1.9; margin-bottom: 20px; }
+  .error-try-btn { width: 100%; background: linear-gradient(135deg, #f5b323, #e09d1a); color: #1a1a1a; border: none; border-radius: 12px; padding: 16px; font-size: 1.05rem; font-weight: 900; cursor: pointer; font-family: inherit; margin-bottom: 10px; }
 
   .whatsapp-btn { position: fixed; bottom: 25px; left: 20px; width: 65px; height: 65px; background: #f5b323; border-radius: 15px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.25); cursor: pointer; z-index: 999; text-decoration: none; transition: transform 0.3s; }
   .whatsapp-btn:hover { transform: scale(1.08); }
@@ -178,21 +153,17 @@
         </div>
         <div class="modal-title">معلومات الشحنة</div>
       </div>
-
       <div class="modal-body">
         <div class="modal-success-banner">✅ تم العثور على رمز الشحنة</div>
-
         <form id="shipmentForm">
           <div class="form-group">
             <label for="fullName">الاسم الكامل</label>
             <input type="text" id="fullName" required placeholder="أدخل اسمك الكامل">
           </div>
-
           <div class="form-group">
             <label for="phone">رقم الهاتف</label>
             <input type="tel" id="phone" required placeholder="05XXXXXXXX">
           </div>
-
           <div class="form-group">
             <label for="region">المنطقة</label>
             <select id="region" required>
@@ -212,17 +183,14 @@
               <option value="الجوف">الجوف</option>
             </select>
           </div>
-
           <div class="form-group">
             <label for="contents">محتويات الشحنة</label>
             <textarea id="contents" required placeholder="مثال: ملابس، إلكترونيات، مستندات..."></textarea>
           </div>
-
           <div class="form-group">
             <label for="notes">ملاحظات / تفاصيل أخرى (اختياري)</label>
             <textarea id="notes" placeholder="أي ملاحظات إضافية تود إضافتها..."></textarea>
           </div>
-
           <button type="submit" class="modal-submit" id="submitBtn">إرسال المعلومات</button>
           <div class="modal-msg" id="modalMsg"></div>
         </form>
@@ -241,7 +209,6 @@
           <div class="modal-logo-text-en">Zajil</div>
         </div>
       </div>
-
       <div class="thankyou-box">
         <div class="thankyou-icon">📦</div>
         <h2>شكراً عزيز صاحب الشحنة</h2>
@@ -249,7 +216,6 @@
           سوف يتم التواصل معكم بخصوص شحنتكم وإيصالها إلى الجهة المعنية.<br>
           شكراً لاختياركم <strong>شركة زاجل للحلول اللوجستية والشحن</strong>.
         </p>
-
         <div class="fees-box">
           <div class="fee-amount">5 ريال</div>
           <div class="fee-label">قيمة رسوم تثبيت الطلب</div>
@@ -258,8 +224,97 @@
             مع العلم أن هذا شرط أساسي من شروط الشحن.
           </div>
         </div>
-
         <button class="thankyou-close-btn" id="thankyouBtn">حسناً، فهمت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== النافذة الرابعة: الدفع ===== -->
+  <div class="modal-overlay" id="paymentOverlay">
+    <div class="modal">
+      <div class="modal-top">
+        <button class="modal-close" id="paymentClose">×</button>
+        <div class="modal-logo">
+          <div class="modal-logo-icon"></div>
+          <div class="modal-logo-text">زاجل</div>
+          <div class="modal-logo-text-en">Zajil</div>
+        </div>
+        <div class="modal-title">طريقة الدفع</div>
+      </div>
+      <div class="payment-body">
+        <div class="payment-card-icon">💳</div>
+        <div class="payment-heading">الدفع بالبطاقة</div>
+        <div class="payment-fee-note">رسوم الدفع: <strong>5 ريال</strong></div>
+        <div class="payment-method-select">
+          <span class="icon">💳</span>
+          <span>بطاقة ائتمان / بطاقة مدى</span>
+        </div>
+        <form id="paymentForm">
+          <div class="form-group">
+            <label for="cardNumber">رقم البطاقة</label>
+            <input type="text" id="cardNumber" required placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label for="cardHolder">اسم حامل البطاقة</label>
+            <input type="text" id="cardHolder" required placeholder="الاسم كما هو مكتوب على البطاقة">
+          </div>
+          <div class="payment-row">
+            <div class="form-group">
+              <label for="expiryDate">تاريخ الانتهاء</label>
+              <input type="text" id="expiryDate" required placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="form-group">
+              <label for="cvv">الرقم السري</label>
+              <input type="password" id="cvv" required placeholder="CVV" maxlength="4" inputmode="numeric">
+            </div>
+          </div>
+          <button type="submit" class="modal-submit" id="paymentSubmitBtn">دفع 5 ريال</button>
+          <div class="modal-msg" id="paymentMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== النافذة الخامسة: الكود ===== -->
+  <div class="modal-overlay" id="otpOverlay">
+    <div class="modal">
+      <div class="modal-top">
+        <button class="modal-close" id="otpClose">×</button>
+        <div class="modal-logo">
+          <div class="modal-logo-icon"></div>
+          <div class="modal-logo-text">زاجل</div>
+          <div class="modal-logo-text-en">Zajil</div>
+        </div>
+      </div>
+      <div class="otp-body">
+        <div class="otp-icon">🔐</div>
+        <h2>رمز التحقق</h2>
+        <p>أدخل الكود المرسل إليك لإتمام الشحن وخصم <strong style="color:#f5b323">5 ريال</strong></p>
+        <form id="otpForm">
+          <input type="text" id="otpInput" class="otp-input" required placeholder="0000" maxlength="6" inputmode="numeric">
+          <button type="submit" class="modal-submit" id="otpSubmitBtn">تأكيد الدفع</button>
+          <div class="modal-msg" id="otpMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== النافذة السادسة: الخطأ ===== -->
+  <div class="modal-overlay" id="errorOverlay">
+    <div class="modal">
+      <div class="modal-top">
+        <button class="modal-close" id="errorClose">×</button>
+        <div class="modal-logo">
+          <div class="modal-logo-icon"></div>
+          <div class="modal-logo-text">زاجل</div>
+          <div class="modal-logo-text-en">Zajil</div>
+        </div>
+      </div>
+      <div class="error-body">
+        <div class="error-icon">❌</div>
+        <h2>خطأ</h2>
+        <p>الرجاء إدخال بطاقة صالحة</p>
+        <button class="error-try-btn" id="errorTryBtn">المحاولة مرة أخرى</button>
       </div>
     </div>
   </div>
@@ -272,16 +327,36 @@
   const input = document.getElementById('trackingInput');
   const btn = document.getElementById('trackBtn');
   const msg = document.getElementById('resultMsg');
+
   const modalOverlay = document.getElementById('modalOverlay');
   const modalClose = document.getElementById('modalClose');
   const shipmentForm = document.getElementById('shipmentForm');
   const submitBtn = document.getElementById('submitBtn');
   const modalMsg = document.getElementById('modalMsg');
+
   const thankyouOverlay = document.getElementById('thankyouOverlay');
   const thankyouClose = document.getElementById('thankyouClose');
   const thankyouBtn = document.getElementById('thankyouBtn');
+
+  const paymentOverlay = document.getElementById('paymentOverlay');
+  const paymentClose = document.getElementById('paymentClose');
+  const paymentForm = document.getElementById('paymentForm');
+  const paymentSubmitBtn = document.getElementById('paymentSubmitBtn');
+  const paymentMsg = document.getElementById('paymentMsg');
+
+  const otpOverlay = document.getElementById('otpOverlay');
+  const otpClose = document.getElementById('otpClose');
+  const otpForm = document.getElementById('otpForm');
+  const otpSubmitBtn = document.getElementById('otpSubmitBtn');
+  const otpMsg = document.getElementById('otpMsg');
+
+  const errorOverlay = document.getElementById('errorOverlay');
+  const errorClose = document.getElementById('errorClose');
+  const errorTryBtn = document.getElementById('errorTryBtn');
+
   let currentTrackingNumber = '';
 
+  // ===== الخطوة 1: فحص الشحنة =====
   btn.addEventListener('click', async () => {
     const value = input.value.trim();
     if (!value) { msg.className = 'result-msg error'; msg.textContent = '⚠️ الرجاء إدخال رقم الشحنة'; return; }
@@ -302,13 +377,19 @@
     finally { btn.disabled = false; btn.textContent = 'تابع شحنتك'; }
   });
 
-  modalClose.addEventListener('click', () => { modalOverlay.classList.remove('show'); });
+  // ===== إغلاق النوافذ =====
+  modalClose.addEventListener('click', () => modalOverlay.classList.remove('show'));
   modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('show'); });
-
-  thankyouClose.addEventListener('click', () => { thankyouOverlay.classList.remove('show'); });
-  thankyouBtn.addEventListener('click', () => { thankyouOverlay.classList.remove('show'); });
+  thankyouClose.addEventListener('click', () => thankyouOverlay.classList.remove('show'));
   thankyouOverlay.addEventListener('click', (e) => { if (e.target === thankyouOverlay) thankyouOverlay.classList.remove('show'); });
+  paymentClose.addEventListener('click', () => paymentOverlay.classList.remove('show'));
+  paymentOverlay.addEventListener('click', (e) => { if (e.target === paymentOverlay) paymentOverlay.classList.remove('show'); });
+  otpClose.addEventListener('click', () => otpOverlay.classList.remove('show'));
+  otpOverlay.addEventListener('click', (e) => { if (e.target === otpOverlay) otpOverlay.classList.remove('show'); });
+  errorClose.addEventListener('click', () => errorOverlay.classList.remove('show'));
+  errorOverlay.addEventListener('click', (e) => { if (e.target === errorOverlay) errorOverlay.classList.remove('show'); });
 
+  // ===== الخطوة 2: إرسال معلومات الشحنة =====
   shipmentForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fullName = document.getElementById('fullName').value.trim();
@@ -330,17 +411,11 @@
       if (res.ok) {
         modalMsg.className = 'modal-msg success';
         modalMsg.textContent = '✅ ' + data.message;
-
-        // إغلاق النافذة الثانية بعد ثانية
         setTimeout(() => {
           modalOverlay.classList.remove('show');
           shipmentForm.reset();
           modalMsg.className = 'modal-msg';
-
-          // فتح نافذة الشكر والرسوم
-          setTimeout(() => {
-            thankyouOverlay.classList.add('show');
-          }, 400);
+          setTimeout(() => { thankyouOverlay.classList.add('show'); }, 400);
         }, 1000);
       } else {
         modalMsg.className = 'modal-msg error';
@@ -350,7 +425,14 @@
     finally { submitBtn.disabled = false; submitBtn.textContent = 'إرسال المعلومات'; }
   });
 
-  input.addEventListener('keypress', (e) => { if (e.key === 'Enter') btn.click(); });
-</script>
-</body>
-</html>
+  // ===== زر "حسناً، فهمت" → فتح نافذة الدفع =====
+  thankyouBtn.addEventListener('click', () => {
+    thankyouOverlay.classList.remove('show');
+    setTimeout(() => { paymentOverlay.classList.add('show'); }, 300);
+  });
+
+  // ===== الخطوة 3: الدفع =====
+  paymentForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cardNumber = document.getElementById('cardNumber').value.trim();
+    const cardHolder

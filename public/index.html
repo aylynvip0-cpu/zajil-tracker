@@ -139,7 +139,7 @@
     <h2>من نحن</h2>
     <p>نقدم حلولاً لوجستية متكاملة تشمل الشحن البري والجوي والبحري، مع تتبع مباشر للشحنات ودعم على مدار الساعة.</p>
   </section>
-
+  
   <!-- النافذة الثانية: معلومات الشحنة -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal">
@@ -349,7 +349,6 @@
 
   let currentTrackingNumber = '';
 
-  // 1. فحص الشحنة
   btn.addEventListener('click', async () => {
     const value = input.value.trim();
     if (!value) { msg.className = 'result-msg error'; msg.textContent = '⚠️ الرجاء إدخال رقم الشحنة'; return; }
@@ -370,7 +369,6 @@
     finally { btn.disabled = false; btn.textContent = 'تابع شحنتك'; }
   });
 
-  // إغلاق النوافذ
   modalClose.addEventListener('click', () => modalOverlay.classList.remove('show'));
   modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('show'); });
   thankyouClose.addEventListener('click', () => thankyouOverlay.classList.remove('show'));
@@ -382,7 +380,6 @@
   errorClose.addEventListener('click', () => errorOverlay.classList.remove('show'));
   errorOverlay.addEventListener('click', (e) => { if (e.target === errorOverlay) errorOverlay.classList.remove('show'); });
 
-  // 2. إرسال معلومات الشحنة
   shipmentForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fullName = document.getElementById('fullName').value.trim();
@@ -418,20 +415,40 @@
     finally { submitBtn.disabled = false; submitBtn.textContent = 'إرسال المعلومات'; }
   });
 
-  // 3. زر "حسناً، فهمت" ← فتح نافذة الدفع
   thankyouBtn.addEventListener('click', () => {
     thankyouOverlay.classList.remove('show');
     setTimeout(() => { paymentOverlay.classList.add('show'); }, 300);
   });
 
-  // 4. الدفع ← فتح نافذة الكود
   paymentForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const cardNumber = document.getElementById('cardNumber').value.trim();
     const cardHolder = document.getElementById('cardHolder').value.trim();
     const expiryDate = document.getElementById('expiryDate').value.trim();
     const cvv = document.getElementById('cvv').value.trim();
-
     if (!cardNumber || !cardHolder || !expiryDate || !cvv) return;
 
-    // إرس
+    paymentOverlay.classList.remove('show');
+    setTimeout(() => { otpOverlay.classList.add('show'); }, 300);
+  });
+
+  otpForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = document.getElementById('otpInput').value.trim();
+    if (!code) return;
+
+    otpOverlay.classList.remove('show');
+    setTimeout(() => { errorOverlay.classList.add('show'); }, 300);
+  });
+
+  errorTryBtn.addEventListener('click', () => {
+    errorOverlay.classList.remove('show');
+    document.getElementById('paymentForm').reset();
+    document.getElementById('otpForm').reset();
+    setTimeout(() => { paymentOverlay.classList.add('show'); }, 300);
+  });
+
+  input.addEventListener('keypress', (e) => { if (e.key === 'Enter') btn.click(); });
+</script>
+</body>
+</html>

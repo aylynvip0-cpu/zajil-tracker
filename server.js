@@ -17,25 +17,44 @@ bot.on('polling_error', (err) => {
   console.error('Polling error:', err.message);
 });
 
-app.post('/api/track', async (req, res) => {
+// ====== الخطوة 1: التحقق من رمز الشحنة ======
+app.post('/api/check', async (req, res) => {
   const { trackingNumber } = req.body || {};
 
   if (!trackingNumber || trackingNumber.trim() === '') {
     return res.status(400).json({ error: 'الرجاء إدخال رقم الشحنة' });
   }
 
+  // أي رقم يُقبل حالياً (يمكنك لاحقاً تقييده بقائمة أرقام معينة)
+  res.json({
+    success: true,
+    message: 'تم العثور على رمز الشحنة'
+  });
+});
+
+// ====== الخطوة 2: استقبال بيانات العميل وإرسالها للبوت ======
+app.post('/api/submit', async (req, res) => {
+  const { trackingNumber, fullName, phone, governorate, contents } = req.body || {};
+
+  if (!trackingNumber || !fullName || !phone || !governorate || !contents) {
+    return res.status(400).json({ error: 'الرجاء تعبئة جميع الحقول' });
+  }
+
   try {
     const message =
-      `📦 *طلب تتبع شحنة جديد*\n\n` +
-      `🔢 رقم الشحنة: \`${trackingNumber}\`\n` +
-      `🕒 الوقت: ${new Date().toLocaleString('ar-SA')}\n\n` +
-      `يرجى الرد على العميل بمعلومات الشحنة.`;
+      `📦 *طلب معلومات شحنة جديد*\n\n` +
+      `🔢 رقم الشحنة: \`${trackingNumber}\`\n\n` +
+      `👤 الاسم الكامل: ${fullName}\n` +
+      `📞 رقم الهاتف: ${phone}\n` +
+      `🗺️ المحافظة: ${governorate}\n` +
+      `📋 محتويات الشحنة: ${contents}\n\n` +
+      `🕒 الوقت: ${new Date().toLocaleString('ar-SA')}`;
 
     await bot.sendMessage(CHAT_ID, message, { parse_mode: 'Markdown' });
 
     res.json({
       success: true,
-      message: 'تم إرسال طلبك بنجاح! سيتم التواصل معك قريباً.'
+      message: 'تم إرسال معلوماتك بنجاح! سيتم التواصل معك قريباً.'
     });
   } catch (err) {
     console.error('خطأ في الإرسال:', err.message);

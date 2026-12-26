@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زاجل | حلول لوجستية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: #111;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  .header {
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+  }
+  .menu-icon { font-size: 2rem; color: #fff; cursor: pointer; line-height: 1; }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  .header-left span { color: #fff; }
+  .logo { text-align: center; line-height: 1; }
+  .logo-icon {
+    width: 42px; height: 42px;
+    margin: 0 auto 4px;
+    position: relative;
+  }
+  .logo-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 4px solid #fff;
+    border-radius: 6px;
+    transform: rotate(45deg);
+  }
+  .logo-text {
+    color: #f5a623;
+    font-weight: 900;
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .logo-text-en {
+    color: #f5a623;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    background:
+      linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
+      url('https://images.unsplash.com/photo-1494412651409-8963ce7935a7?w=1200&q=80') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px 25px 0;
+  }
+
+  .hero-text { text-align: right; padding: 0 0 60px; }
+  .hero-text h1 {
+    font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .hero-text p {
+    font-size: clamp(1rem, 3.5vw, 1.25rem);
+    line-height: 1.8;
+    color: #eee;
+    max-width: 650px;
+    margin-right: auto;
+    margin-left: 0;
+  }
+
+  .tracking-box {
+    background: #f5b323;
+    padding: 35px 25px 45px;
+    margin: 0 -25px;
+  }
+  .tracking-box label {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+  }
+  .tracking-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid #333;
+    padding: 10px 0;
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    outline: none;
+    font-family: inherit;
+    margin-bottom: 30px;
+  }
+  .tracking-box input::placeholder { color: #555; font-size: 1rem; }
+  .tracking-box button {
+    width: 100%;
+    background: #eaf0f8;
+    border: none;
+    border-radius: 12px;
+    padding: 22px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #7a8ba3;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.3s;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  }
+  .tracking-box button:hover { background: #fff; color: #1a1a1a; }
+  .tracking-box button:disabled { opacity: 0.6; cursor: wait; }
+
+  .result-msg {
+    margin-top: 15px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: none;
+  }
+  .result-msg.success { display: block; background: #d4f7d4; color: #1b5e20; }
+  .result-msg.error { display: block; background: #ffdede; color: #b71c1c; }
+
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 25px;
+    left: 20px;
+    width: 65px; height: 65px;
+    background: #f5b323;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    cursor: pointer;
+    z-index: 999;
+    text-decoration: none;
+    transition: transform 0.3s;
+  }
+  .whatsapp-btn:hover { transform: scale(1.08); }
+  .whatsapp-btn svg { width: 34px; height: 34px; fill: #1a1a1a; }
+
+  .info-section {
+    background: #fff;
+    color: #333;
+    padding: 60px 25px;
+    text-align: center;
+  }
+  .info-section h2 {
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+  }
+  .info-section p {
+    color: #555;
+    line-height: 1.9;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .hero { padding: 0 60px; }
+    .tracking-box { margin: 0 -60px; padding: 45px 60px 55px; }
+    .header { padding: 25px 60px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="menu-icon">☰</div>
+    <div class="header-left">
+      <span>8001000177</span>
+      <span>-</span>
+      <span>EN</span>
+    </div>
+    <div class="logo">
+      <div class="logo-icon"></div>
+      <div class="logo-text">زاجل</div>
+      <div class="logo-text-en">Zajil</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>حلول لوجستية سهلة، وموثوقة، وبأسعار تنافسية</h1>
+      <p>اكتشف كيف يمكننا مساعدتك على تنمية أعمالك وزيادة أرباحك من خلال حلولنا الاحترافية وشبكتنا اللوجستية العالمية</p>
+    </div>
+
+    <div class="tracking-box">
+      <label for="trackingInput">رقم الشحنة</label>
+      <input type="text" id="trackingInput" placeholder="أدخل رقم الشحنة" autocomplete="off">
+      <button id="trackBtn">تابع شحنتك</button>
+      <div class="result-msg" id="resultMsg"></div>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2>من نحن</h2>
+    <p>نقدم حلولاً لوجستية متكاملة تشمل الشحن البري والجوي والبحري، مع تتبع مباشر للشحنات ودعم على مدار الساعة.</p>
+  </section>
+
+  <a href="https://wa.me/8001000177" target="_blank" class="whatsapp-btn" aria-label="واتساب">
+    <svg viewBox="0 0 24 24">
+      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 12H7v-2h10v2zm0-3H7V9h10v2zm0-3H7V6h10v2z"/>
+    </svg>
+  </a>
+
+<script>
+  const input = document.getElementById('trackingInput');
+  const btn   = document.getElementById('trackBtn');
+  const msg   = document.getElementById('resultMsg');
+
+  btn.addEventListener('click', async () => {
+    const value = input.value.trim();
+
+    if (!value) {
+      msg.className = 'result-msg error';
+      msg.textContent = '⚠️ الرجاء إدخال رقم الشحنة';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'جارٍ الإرسال...';
+    msg.className = 'result-msg';
+
+    try {
+      const res = await fetch('/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ trackingNumber: value })
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        msg.className = 'result-msg success';
+        msg.textContent = '✅ ' + data.message;
+        input.value = '';
+      } else {
+        msg.className = 'result-msg error';
+        msg.textContent = '❌ ' + (data.error || 'حدث خطأ');
+      }
+    } catch (e) {
+      msg.className = 'result-msg error';
+      msg.textContent = '❌ فشل الاتصال بالسيرفر';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'تابع شحنتك';
+    }
+  });
+
+  input.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') btn.click();
+  });
+</script>
+</body>
+</html>

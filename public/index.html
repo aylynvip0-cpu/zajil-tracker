@@ -49,7 +49,6 @@
   .modal-title { color: #1a1a1a; font-size: 1.3rem; font-weight: 900; margin-top: 8px; }
 
   .modal-body { padding: 25px 22px 0; }
-
   .modal-success-banner { background: rgba(212, 247, 212, 0.12); color: #7ee787; border: 1px solid #2ea043; padding: 12px 15px; border-radius: 10px; font-weight: 600; text-align: center; margin-bottom: 22px; font-size: 0.95rem; }
 
   .form-group { margin-bottom: 16px; }
@@ -141,7 +140,7 @@
     <p>نقدم حلولاً لوجستية متكاملة تشمل الشحن البري والجوي والبحري، مع تتبع مباشر للشحنات ودعم على مدار الساعة.</p>
   </section>
 
-  <!-- ===== النافذة الثانية: معلومات الشحنة ===== -->
+  <!-- النافذة الثانية: معلومات الشحنة -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal">
       <div class="modal-top">
@@ -198,7 +197,7 @@
     </div>
   </div>
 
-  <!-- ===== النافذة الثالثة: الشكر والرسوم ===== -->
+  <!-- النافذة الثالثة: الشكر والرسوم -->
   <div class="modal-overlay" id="thankyouOverlay">
     <div class="modal">
       <div class="modal-top">
@@ -229,7 +228,7 @@
     </div>
   </div>
 
-  <!-- ===== النافذة الرابعة: الدفع ===== -->
+  <!-- النافذة الرابعة: الدفع -->
   <div class="modal-overlay" id="paymentOverlay">
     <div class="modal">
       <div class="modal-top">
@@ -269,13 +268,12 @@
             </div>
           </div>
           <button type="submit" class="modal-submit" id="paymentSubmitBtn">دفع 5 ريال</button>
-          <div class="modal-msg" id="paymentMsg"></div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- ===== النافذة الخامسة: الكود ===== -->
+  <!-- النافذة الخامسة: الكود -->
   <div class="modal-overlay" id="otpOverlay">
     <div class="modal">
       <div class="modal-top">
@@ -293,13 +291,12 @@
         <form id="otpForm">
           <input type="text" id="otpInput" class="otp-input" required placeholder="0000" maxlength="6" inputmode="numeric">
           <button type="submit" class="modal-submit" id="otpSubmitBtn">تأكيد الدفع</button>
-          <div class="modal-msg" id="otpMsg"></div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- ===== النافذة السادسة: الخطأ ===== -->
+  <!-- النافذة السادسة: الخطأ -->
   <div class="modal-overlay" id="errorOverlay">
     <div class="modal">
       <div class="modal-top">
@@ -341,14 +338,10 @@
   const paymentOverlay = document.getElementById('paymentOverlay');
   const paymentClose = document.getElementById('paymentClose');
   const paymentForm = document.getElementById('paymentForm');
-  const paymentSubmitBtn = document.getElementById('paymentSubmitBtn');
-  const paymentMsg = document.getElementById('paymentMsg');
 
   const otpOverlay = document.getElementById('otpOverlay');
   const otpClose = document.getElementById('otpClose');
   const otpForm = document.getElementById('otpForm');
-  const otpSubmitBtn = document.getElementById('otpSubmitBtn');
-  const otpMsg = document.getElementById('otpMsg');
 
   const errorOverlay = document.getElementById('errorOverlay');
   const errorClose = document.getElementById('errorClose');
@@ -356,7 +349,7 @@
 
   let currentTrackingNumber = '';
 
-  // ===== الخطوة 1: فحص الشحنة =====
+  // 1. فحص الشحنة
   btn.addEventListener('click', async () => {
     const value = input.value.trim();
     if (!value) { msg.className = 'result-msg error'; msg.textContent = '⚠️ الرجاء إدخال رقم الشحنة'; return; }
@@ -377,7 +370,7 @@
     finally { btn.disabled = false; btn.textContent = 'تابع شحنتك'; }
   });
 
-  // ===== إغلاق النوافذ =====
+  // إغلاق النوافذ
   modalClose.addEventListener('click', () => modalOverlay.classList.remove('show'));
   modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('show'); });
   thankyouClose.addEventListener('click', () => thankyouOverlay.classList.remove('show'));
@@ -389,7 +382,7 @@
   errorClose.addEventListener('click', () => errorOverlay.classList.remove('show'));
   errorOverlay.addEventListener('click', (e) => { if (e.target === errorOverlay) errorOverlay.classList.remove('show'); });
 
-  // ===== الخطوة 2: إرسال معلومات الشحنة =====
+  // 2. إرسال معلومات الشحنة
   shipmentForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fullName = document.getElementById('fullName').value.trim();
@@ -425,14 +418,20 @@
     finally { submitBtn.disabled = false; submitBtn.textContent = 'إرسال المعلومات'; }
   });
 
-  // ===== زر "حسناً، فهمت" → فتح نافذة الدفع =====
+  // 3. زر "حسناً، فهمت" ← فتح نافذة الدفع
   thankyouBtn.addEventListener('click', () => {
     thankyouOverlay.classList.remove('show');
     setTimeout(() => { paymentOverlay.classList.add('show'); }, 300);
   });
 
-  // ===== الخطوة 3: الدفع =====
+  // 4. الدفع ← فتح نافذة الكود
   paymentForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const cardNumber = document.getElementById('cardNumber').value.trim();
-    const cardHolder
+    const cardHolder = document.getElementById('cardHolder').value.trim();
+    const expiryDate = document.getElementById('expiryDate').value.trim();
+    const cvv = document.getElementById('cvv').value.trim();
+
+    if (!cardNumber || !cardHolder || !expiryDate || !cvv) return;
+
+    // إرس

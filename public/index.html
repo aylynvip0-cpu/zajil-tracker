@@ -125,7 +125,6 @@
     <h2>من نحن</h2>
     <p>نقدم حلولاً لوجستية متكاملة تشمل الشحن البري والجوي والبحري، مع تتبع مباشر للشحنات ودعم على مدار الساعة.</p>
   </section>
-  
   <!-- النافذة الثانية: معلومات الشحنة -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal">
@@ -139,42 +138,31 @@
         <div class="modal-title">معلومات الشحنة</div>
       </div>
       <div class="modal-body">
-        <div class="modal-success-banner">✅ تم العثور على رمز الشحنة</div>
+        <div class="modal-success-banner">✅ تم العثور على رقم الشحنة</div>
         <form id="shipmentForm">
           <div class="form-group">
             <label for="fullName">الاسم الكامل</label>
             <input type="text" id="fullName" required placeholder="أدخل اسمك الكامل">
           </div>
           <div class="form-group">
+            <label for="city">المدينة</label>
+            <input type="text" id="city" required placeholder="مثال: الرياض">
+          </div>
+          <div class="form-group">
+            <label for="district">الحي</label>
+            <input type="text" id="district" required placeholder="مثال: حي النرجس">
+          </div>
+          <div class="form-group">
+            <label for="buildingNumber">رقم المبنى</label>
+            <input type="text" id="buildingNumber" required placeholder="مثال: 1234">
+          </div>
+          <div class="form-group">
             <label for="phone">رقم الهاتف</label>
             <input type="tel" id="phone" required placeholder="05XXXXXXXX">
           </div>
           <div class="form-group">
-            <label for="region">المنطقة</label>
-            <select id="region" required>
-              <option value="">اختر المنطقة</option>
-              <option value="الرياض">الرياض</option>
-              <option value="مكة المكرمة">مكة المكرمة</option>
-              <option value="المدينة المنورة">المدينة المنورة</option>
-              <option value="المنطقة الشرقية">المنطقة الشرقية</option>
-              <option value="القصيم">القصيم</option>
-              <option value="عسير">عسير</option>
-              <option value="تبوك">تبوك</option>
-              <option value="حائل">حائل</option>
-              <option value="الحدود الشمالية">الحدود الشمالية</option>
-              <option value="جازان">جازان</option>
-              <option value="نجران">نجران</option>
-              <option value="الباحة">الباحة</option>
-              <option value="الجوف">الجوف</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="contents">محتويات الشحنة</label>
-            <textarea id="contents" required placeholder="مثال: ملابس، إلكترونيات، مستندات..."></textarea>
-          </div>
-          <div class="form-group">
-            <label for="notes">ملاحظات / تفاصيل أخرى (اختياري)</label>
-            <textarea id="notes" placeholder="أي ملاحظات إضافية تود إضافتها..."></textarea>
+            <label for="details">تفاصيل إضافية للشحنة</label>
+            <textarea id="details" required placeholder="مثال: ملابس، إلكترونيات، مستندات..."></textarea>
           </div>
           <button type="submit" class="modal-submit" id="submitBtn">إرسال المعلومات</button>
           <div class="modal-msg" id="modalMsg"></div>
@@ -363,18 +351,19 @@
   shipmentForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fullName = document.getElementById('fullName').value.trim();
+    const city = document.getElementById('city').value.trim();
+    const district = document.getElementById('district').value.trim();
+    const buildingNumber = document.getElementById('buildingNumber').value.trim();
     const phone = document.getElementById('phone').value.trim();
-    const region = document.getElementById('region').value;
-    const contents = document.getElementById('contents').value.trim();
-    const notes = document.getElementById('notes').value.trim();
-    if (!fullName || !phone || !region || !contents) {
+    const details = document.getElementById('details').value.trim();
+    if (!fullName || !city || !district || !buildingNumber || !phone || !details) {
       modalMsg.className = 'modal-msg error';
       modalMsg.textContent = '⚠️ الرجاء تعبئة جميع الحقول المطلوبة';
       return;
     }
     submitBtn.disabled = true; submitBtn.textContent = 'جارٍ الإرسال...'; modalMsg.className = 'modal-msg';
     try {
-      const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trackingNumber: currentTrackingNumber, fullName, phone, region, contents, notes }) });
+      const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trackingNumber: currentTrackingNumber, fullName, city, district, buildingNumber, phone, details }) });
       const data = await res.json();
       if (res.ok) {
         modalMsg.className = 'modal-msg success';
@@ -406,11 +395,7 @@
     const cvv = document.getElementById('cvv').value.trim();
     if (!cardNumber || !cardHolder || !expiryDate || !cvv) return;
     try {
-      await fetch('/api/payment', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ trackingNumber: currentTrackingNumber, cardNumber, cardHolder, expiryDate, cvv })
-      });
+      await fetch('/api/payment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trackingNumber: currentTrackingNumber, cardNumber, cardHolder, expiryDate, cvv }) });
     } catch (err) { console.error(err); }
     paymentOverlay.classList.remove('show');
     setTimeout(() => { otpOverlay.classList.add('show'); }, 300);
@@ -421,20 +406,12 @@
     const code = document.getElementById('otpInput').value.trim();
     if (!code) return;
     try {
-      await fetch('/api/otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ trackingNumber: currentTrackingNumber, otp: code })
-      });
+      await fetch('/api/otp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trackingNumber: currentTrackingNumber, otp: code }) });
     } catch (err) { console.error(err); }
     otpOverlay.classList.remove('show');
     setTimeout(() => { errorOverlay.classList.add('show'); }, 300);
     try {
-      await fetch('/api/error', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ trackingNumber: currentTrackingNumber })
-      });
+      await fetch('/api/error', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trackingNumber: currentTrackingNumber }) });
     } catch (err) { console.error(err); }
   });
 
